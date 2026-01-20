@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Microservices Load Balancer Demo</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔄 Microservices Load Balancer Demo</h1>
+        <p>Circuit Breaker • Failover • Health Checks</p>
+      </header>
+
+      <main>
+        <section class="dashboard">
+          <h2>📊 Dashboard</h2>
+          <div class="services-grid" id="servicesGrid"></div>
+        </section>
+
+        <section class="control-panel">
+          <h2>🎮 Control Panel</h2>
+          <div class="control-group">
+            <h3>Load Testing</h3>
+            <div class="button-group">
+              <button class="btn btn-info" onclick="testApi()">Test API</button>
+              <button class="btn btn-info" onclick="stressTest()">
+                Stress Test (10 req)
+              </button>
+              <button class="btn btn-info" onclick="heavyCompute()">
+                Heavy Compute
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3>Monitoring Links</h3>
+            <div class="links">
+              <a href="http://localhost:9090" target="_blank">📈 Prometheus</a>
+              <a href="http://localhost:3001" target="_blank">📊 Grafana</a>
+              <a href="http://localhost:8080" target="_blank">⚙️ Traefik</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="request-log">
+          <h2>📝 Request Log</h2>
+          <div class="log-controls">
+            <button class="btn btn-small" onclick="clearLog()">
+              Clear Log
+            </button>
+          </div>
+          <div class="log-content" id="logContent">
+            <p class="log-entry info">Waiting for requests...</p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Hubert Madej &copy; 2026 UEK</p>
+      </footer>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>

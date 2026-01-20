@@ -1,0 +1,19 @@
+http:
+  routers:
+    api-router:
+      rule: 'PathPrefix(`/api`)'
+      service: api-service
+      entryPoints:
+        - web
+
+  services:
+    api-service:
+      loadBalancer:
+        servers:
+          - url: 'http://api-1:5000'
+          - url: 'http://api-2:5000'
+          - url: 'http://api-3:5000'
+        healthCheck:
+          path: /health
+          interval: 5s
+          timeout: 3s

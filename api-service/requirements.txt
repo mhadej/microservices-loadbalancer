@@ -1,0 +1,5 @@
+Flask==2.3.3
+Werkzeug==2.3.7
+prometheus-client==0.17.1
+requests==2.31.0
+flask-cors==4.0.0
